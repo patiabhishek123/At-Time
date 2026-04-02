@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Ap's time",
+  "description": "Focus-friendly timer and stopwatch to reduce distractions.",
+  "version": "1.0.0",
+  "permissions": ["notifications", "storage", "alarms"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Ap's time",
+    "default_popup": "popup.html"
+  }
+}

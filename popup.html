@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ap's time</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body data-theme="dark">
+    <main class="app">
+      <header class="topbar">
+        <h1>Ap's time</h1>
+        <button id="themeToggle" class="ghost" aria-label="Toggle theme">Light</button>
+      </header>
+
+      <div class="mode-tabs" role="tablist" aria-label="Choose mode">
+        <button id="timerTab" class="tab active" role="tab" aria-selected="true">Timer</button>
+        <button id="stopwatchTab" class="tab" role="tab" aria-selected="false">Stopwatch</button>
+      </div>
+
+      <section id="timerPanel" class="panel active" aria-live="polite">
+        <div class="display" id="timerDisplay">00:00:00</div>
+
+        <div class="time-inputs">
+          <label>
+            <span>HH</span>
+            <input id="hoursInput" type="number" min="0" max="23" value="0" />
+          </label>
+          <label>
+            <span>MM</span>
+            <input id="minutesInput" type="number" min="0" max="59" value="25" />
+          </label>
+          <label>
+            <span>SS</span>
+            <input id="secondsInput" type="number" min="0" max="59" value="0" />
+          </label>
+        </div>
+
+        <div class="controls">
+          <button id="timerStartPause">Start</button>
+          <button id="timerReset" class="ghost">Reset</button>
+        </div>
+      </section>
+
+      <section id="stopwatchPanel" class="panel" aria-live="polite">
+        <div class="display" id="stopwatchDisplay">00:00:00</div>
+        <div class="controls">
+          <button id="stopwatchStartPause">Start</button>
+          <button id="stopwatchReset" class="ghost">Reset</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="doneModal" class="modal" aria-hidden="true">
+      <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="doneTitle">
+        <h2 id="doneTitle">Time reached</h2>
+        <p>Nice work. Your focus session is complete.</p>
+        <button id="dismissModal">Continue</button>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
